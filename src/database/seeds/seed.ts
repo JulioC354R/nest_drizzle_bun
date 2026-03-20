@@ -1,5 +1,16 @@
-import { db } from '../db';
+import * as dotenv from 'dotenv';
+dotenv.config({ path: './.env' });
+
+import { Pool } from 'pg';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import * as schema from '../schema';
 import { users } from '../schema';
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
+
+const db = drizzle(pool, { schema });
 
 async function seed() {
   console.log('🌱 Seeding database...');
